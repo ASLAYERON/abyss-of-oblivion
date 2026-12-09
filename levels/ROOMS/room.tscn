@@ -1,0 +1,60 @@
+[gd_scene load_steps=4 format=4 uid="uid://b34gsxecfa10h"]
+
+[ext_resource type="Script" uid="uid://dvvakiys7hkwn" path="res://levels/ROOMS/room.gd" id="1_8qp8w"]
+[ext_resource type="PackedScene" uid="uid://3xx6dc27qdqf" path="res://objects/player/player.tscn" id="1_cspg1"]
+[ext_resource type="TileSet" uid="uid://cqpc1r8hggmx5" path="res://assets/ressource/tilestet1.tres" id="2_8qp8w"]
+
+[node name="ROOM" type="Node2D"]
+script = ExtResource("1_8qp8w")
+
+[node name="player" parent="." instance=ExtResource("1_cspg1")]
+
+[node name="TILEMAPS" type="Parallax2D" parent="."]
+
+[node name="foliage backward2" type="TileMapLayer" parent="TILEMAPS"]
+z_index = -2
+tile_set = ExtResource("2_8qp8w")
+
+[node name="foliage backward" type="TileMapLayer" parent="TILEMAPS"]
+z_index = -1
+tile_set = ExtResource("2_8qp8w")
+
+[node name="terrain" type="TileMapLayer" parent="TILEMAPS"]
+z_index = 1
+tile_map_data = PackedByteArray("AAAJAAkAAAAHAAgAAAAJAAgAAAADAAUAAAAJAAUAAAADAAcAAAAJAAQAAAADAAYAAAAJAAMAAAADAAYAAAAJAAIAAAADAAYAAAAJAAEAAAADAAUAAAAJAP7/AAADAAcAAAAJAP3/AAADAAYAAAAJAPz/AAADAAYAAAAJAPv/AAADAAYAAAAJAPr/AAADAAUAAAAJAPf/AAADAAcAAAAJAPb/AAAHAAUAAAAIAAkAAAAAAAgAAAAIAPb/AAAAAAgAAAAFAAkAAAACAAgAAAAFAAUAAAACAAgAAAAFAAQAAAADAAcAAAAFAAMAAAADAAYAAAAFAAIAAAADAAYAAAAFAAEAAAADAAUAAAAFAP7/AAADAAcAAAAFAP3/AAADAAYAAAAFAPz/AAADAAYAAAAFAPv/AAADAAYAAAAFAPr/AAAHAAUAAAAFAPb/AAACAAgAAAAEAAkAAAABAAgAAAAEAAUAAAABAAgAAAAEAPr/AAABAAgAAAAEAPb/AAABAAgAAAADAAkAAAABAAgAAAADAAUAAAABAAgAAAADAPr/AAABAAgAAAADAPb/AAABAAgAAAACAAkAAAABAAgAAAACAAUAAAABAAgAAAACAPr/AAABAAgAAAACAPb/AAABAAgAAAABAAkAAAAAAAgAAAABAAUAAAAAAAgAAAABAPr/AAAAAAgAAAABAPb/AAAAAAgAAAD+/wkAAAACAAgAAAD+/wUAAAACAAgAAAD+//r/AAACAAgAAAD+//b/AAACAAgAAAD9/wkAAAABAAgAAAD9/wUAAAABAAgAAAD9//r/AAABAAgAAAD9//b/AAABAAgAAAD8/wkAAAABAAgAAAD8/wUAAAABAAgAAAD8//r/AAABAAgAAAD8//b/AAABAAgAAAD7/wkAAAABAAgAAAD7/wUAAAABAAgAAAD7//r/AAABAAgAAAD7//b/AAABAAgAAAD6/wkAAAAAAAgAAAD6/wUAAAAEAAgAAAD6/wQAAAADAAYAAAD6/wMAAAADAAYAAAD6/wIAAAADAAYAAAD6/wEAAAADAAUAAAD6//7/AAADAAcAAAD6//3/AAADAAYAAAD6//z/AAADAAYAAAD6//v/AAADAAYAAAD6//r/AAAEAAUAAAD6//b/AAAAAAgAAAD3/wkAAAACAAgAAAD3//b/AAACAAgAAAD2/wkAAAAEAAgAAAD2/wgAAAADAAUAAAD2/wUAAAADAAcAAAD2/wQAAAADAAYAAAD2/wMAAAADAAYAAAD2/wIAAAADAAYAAAD2/wEAAAADAAUAAAD2//7/AAADAAcAAAD2//3/AAADAAYAAAD2//z/AAADAAYAAAD2//v/AAADAAYAAAD2//r/AAADAAUAAAD2//f/AAADAAcAAAD2//b/AAAEAAUAAAA=")
+tile_set = ExtResource("2_8qp8w")
+
+[node name="foliage forward" type="TileMapLayer" parent="TILEMAPS"]
+z_index = 1
+tile_set = ExtResource("2_8qp8w")
+
+[node name="foliage forward2" type="TileMapLayer" parent="TILEMAPS"]
+z_index = 2
+tile_set = ExtResource("2_8qp8w")
+
+[node name="Background" type="Parallax2D" parent="."]
+z_index = -2
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(256, 144)
+repeat_times = 6
+
+[node name="Bg" type="Sprite2D" parent="Background"]
+visible = false
+position = Vector2(868, 349)
+
+[node name="Background foliage" type="Parallax2D" parent="."]
+z_index = -2
+scroll_scale = Vector2(0.5, 1)
+scroll_offset = Vector2(1, 0)
+repeat_times = 4
+
+[node name="Foreground foliage" type="Parallax2D" parent="."]
+z_index = 2
+scroll_scale = Vector2(1.2, 1)
+repeat_times = 4
+
+[node name="lights" type="Node" parent="."]
+
+[node name="interactable" type="Node" parent="."]
+
+[node name="mobs" type="Node" parent="."]

@@ -19,6 +19,7 @@ func _save():
 	contents_to_save.Vespillo_progression = Global.Vespillo_progression
 	contents_to_save.Geld_Kampfer_progression = Global.Geld_Kampfer_progression
 	contents_to_save.have_shield = Global.have_shield
+	contents_to_save.have_sword = Global.have_sword
 	contents_to_save.coins = Global.coins
 	contents_to_save.max_health = Global.max_health
 	contents_to_save.max_stamina = Global.max_stamina
@@ -39,6 +40,7 @@ func _load():
 		Global.Vespillo_progression = save_data.Vespillo_progression
 		Global.Geld_Kampfer_progression = save_data.Geld_Kampfer_progression
 		Global.have_shield = save_data.have_shield
+		Global.have_sword = save_data.have_sword
 		Global.coins = save_data.coins
 		Global.max_health = save_data.max_health
 		Global.max_stamina = save_data.max_stamina

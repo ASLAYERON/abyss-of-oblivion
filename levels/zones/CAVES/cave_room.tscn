@@ -1,0 +1,37 @@
+[gd_scene load_steps=11 format=3 uid="uid://bsl6vfa3bugbk"]
+
+[ext_resource type="PackedScene" uid="uid://b34gsxecfa10h" path="res://levels/ROOMS/room.tscn" id="1_hpcad"]
+[ext_resource type="Texture2D" uid="uid://b52at1xhud8qr" path="res://assets/sprites/BG.png" id="2_g44bn"]
+[ext_resource type="AudioStream" uid="uid://c3m0fe5ukp37a" path="res://assets/sounds/muridantrel/Muridantrel1.mp3" id="2_svcyl"]
+[ext_resource type="AudioStream" uid="uid://n4ifuqxrj07k" path="res://assets/sounds/muridantrel/Muridantrel2.mp3" id="3_g44bn"]
+[ext_resource type="AudioStream" uid="uid://28lvgu6fl6ij" path="res://assets/sounds/muridantrel/Muridantrel3.mp3" id="4_qcl41"]
+[ext_resource type="AudioStream" uid="uid://cohho4fhslmtx" path="res://assets/sounds/muridantrel/Muridantrel4.mp3" id="5_u6x7c"]
+[ext_resource type="AudioStream" uid="uid://c7ha0qmql0pi0" path="res://assets/sounds/muridantrel/Muridantrel5.mp3" id="6_hf064"]
+[ext_resource type="AudioStream" uid="uid://bg7sgu0jnvhl8" path="res://assets/sounds/muridantrel/Muridantrel6.mp3" id="7_eu1sq"]
+[ext_resource type="AudioStream" uid="uid://vnjefqja1eda" path="res://assets/sounds/muridantrel/Muridantrel7.mp3" id="8_ndjgm"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fn3el"]
+streams_count = 7
+stream_0/stream = ExtResource("2_svcyl")
+stream_1/stream = ExtResource("3_g44bn")
+stream_2/stream = ExtResource("4_qcl41")
+stream_3/stream = ExtResource("5_u6x7c")
+stream_4/stream = ExtResource("6_hf064")
+stream_5/stream = ExtResource("7_eu1sq")
+stream_5/weight = 5.0
+stream_6/stream = ExtResource("8_ndjgm")
+stream_6/weight = 5.0
+
+[node name="CAVE ROOM" instance=ExtResource("1_hpcad")]
+modulate = Color(0.576471, 0.701961, 0.67451, 1)
+noise_or_not = true
+
+[node name="Bg" parent="Background" index="0"]
+texture = ExtResource("2_g44bn")
+
+[node name="music" type="AudioStreamPlayer" parent="." index="8"]
+stream = SubResource("AudioStreamRandomizer_fn3el")
+volume_db = -6.0
+autoplay = true
+
+[connection signal="finished" from="music" to="." method="_on_music_finished"]

@@ -44,6 +44,7 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
 enemy=""
 attack="attack can be summoned by enemy or player"
+player=""
 
 [input]
 

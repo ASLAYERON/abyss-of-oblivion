@@ -70,23 +70,23 @@ texture = ExtResource("1_8wu76")
 [node name="Background foliage" type="Parallax2D" parent="."]
 z_index = -2
 scroll_scale = Vector2(0.5, 1)
-scroll_offset = Vector2(2, 2)
+scroll_offset = Vector2(1, 0)
 repeat_times = 4
 
 [node name="Pixil-frame-0(2)" type="Sprite2D" parent="Background foliage"]
-position = Vector2(770, 224)
+position = Vector2(819, 224)
 texture = ExtResource("5_83qe4")
 
 [node name="Pixil-frame-0(8)" type="Sprite2D" parent="Background foliage"]
-position = Vector2(545, 211)
+position = Vector2(91, 211)
 texture = ExtResource("6_rou6b")
 
 [node name="Pixil-frame-0(10)" type="Sprite2D" parent="Background foliage"]
-position = Vector2(680, 223)
+position = Vector2(680, 229)
 texture = ExtResource("7_4ornq")
 
 [node name="Pixil-frame-0(11)" type="Sprite2D" parent="Background foliage"]
-position = Vector2(630, 221)
+position = Vector2(-74, 179)
 texture = ExtResource("8_ualfh")
 
 [node name="Foreground foliage" type="Parallax2D" parent="."]

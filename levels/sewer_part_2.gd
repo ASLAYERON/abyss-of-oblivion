@@ -1,11 +1,10 @@
 extends Node2D
+@onready var player: CharacterBody2D = $player
+@onready var bg: Sprite2D = $Background/SewerBackground
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	player.visible=true
+	bg.visible=true
+	player.noise_sensor=false
+	player.UI.noise_bar.visible=false
+	player.position=Global.tp_offset

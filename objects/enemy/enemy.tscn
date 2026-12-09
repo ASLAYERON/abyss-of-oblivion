@@ -28,6 +28,8 @@ visible = false
 
 [node name="hit" type="AudioStreamPlayer2D" parent="."]
 
+[node name="critical_sound" type="AudioStreamPlayer2D" parent="."]
+
 [node name="i_frames" type="Timer" parent="."]
 wait_time = 0.1
 one_shot = true

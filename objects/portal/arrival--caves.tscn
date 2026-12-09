@@ -6,6 +6,6 @@
 
 [node name="portal" parent="." instance=ExtResource("1_2bidw")]
 scene_a = "res://levels/arrival.tscn"
-scene_b = "res://levels/caves.tscn"
+scene_b = "res://levels/zones/CAVES/cave_0_0.tscn"
 tp_a = Vector2(1240, 245)
-tp_b = Vector2(851, 136)
+tp_b = Vector2(-91, 0)
