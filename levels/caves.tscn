@@ -18,7 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://vnjefqja1eda" path="res://assets/sounds/muridantrel/Muridantrel7.mp3" id="19_nmvfd"]
 [ext_resource type="PackedScene" uid="uid://brsn581qrrha7" path="res://objects/portal/caves--sewer.tscn" id="20_7afpl"]
 [ext_resource type="PackedScene" uid="uid://dpu1cnisseox6" path="res://scenes/advice.tscn" id="21_sglh2"]
-[ext_resource type="PackedScene" uid="uid://bttxws1g8am5u" path="res://objects/enemy/rat.tscn" id="22_7afpl"]
+[ext_resource type="PackedScene" uid="uid://bttxws1g8am5u" path="res://objects/enemy/rat/rat.tscn" id="22_7afpl"]
 [ext_resource type="PackedScene" uid="uid://cugiquxhcf6vu" path="res://scenes/shield_upgrade.tscn" id="22_cxnky"]
 [ext_resource type="PackedScene" uid="uid://dbl82lt4ad64p" path="res://scenes/pnj_geld_kampfer.tscn" id="22_fg08v"]
 [ext_resource type="PackedScene" uid="uid://dxc1603xieust" path="res://objects/portal/arrival--caves.tscn" id="23_7afpl"]

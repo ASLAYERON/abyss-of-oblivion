@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "player" && can_tp:
-		print(scene_a," ",scene_b," ",get_tree().current_scene.scene_file_path)
+		#print(scene_a," ",scene_b," ",get_tree().current_scene.scene_file_path)
 		if scene_a == String(get_tree().current_scene.scene_file_path):
 			Global.tp_offset = tp_b
 			get_tree().change_scene_to_file(scene_b)

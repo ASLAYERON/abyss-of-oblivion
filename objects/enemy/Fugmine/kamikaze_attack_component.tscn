@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dfn54cvbel3ye"]
+
+[ext_resource type="Script" uid="uid://c1twghvex403q" path="res://objects/enemy/Fugmine/kamikaze_attack_component.gd" id="1_yjx0m"]
+
+[node name="Kamikaze_attack_component" type="Node"]
+script = ExtResource("1_yjx0m")
+
+[node name="bomb_timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="bomb_timer" to="." method="_on_bomb_timer_timeout"]

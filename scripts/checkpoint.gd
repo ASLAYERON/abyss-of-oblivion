@@ -8,8 +8,7 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("interact"):
 			print(player.position)
 			Global.state="rest"
-			player.UI.upper_bar.visible = false
-			player.UI.rest_menu.visible = true
+			player.UI.open_rest_menu()
 			player.camera.offset = Vector2(-20,0)
 			player.refill_health_points()
 			Global.save_game(checkpoint_name)

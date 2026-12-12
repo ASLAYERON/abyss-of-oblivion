@@ -95,4 +95,4 @@ position = Vector2(-50, -25)
 position = Vector2(568, 200)
 
 [node name="player" parent="." instance=ExtResource("5_5h72f")]
-visible = false
+position = Vector2(-155, -504)

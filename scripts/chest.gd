@@ -5,8 +5,8 @@ extends Node2D
 @onready var opened: AudioStreamPlayer = $opened
 @export var coins_content: int = 1
 
-var level = ""
-var indice = 0
+@export var level = ""
+@export var indice = 0
 
 var coin = preload("res://scenes/coin.tscn")
 var state = "default"
@@ -14,6 +14,10 @@ var timer_playing = false
 var is_opened = false
 var player = null
 
+func _ready() -> void:
+	pass
+#	if Global.chest[level][indice]:
+#		is_opened = true
 
 func _process(delta: float) -> void:
 	if state=="default":

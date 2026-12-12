@@ -1,0 +1,121 @@
+[gd_scene load_steps=17 format=3 uid="uid://bgvnwoihv5sa1"]
+
+[ext_resource type="Script" uid="uid://dcwoh4rqdcfso" path="res://objects/attacks/big_fart/big_fart.gd" id="1_nw4bm"]
+[ext_resource type="Texture2D" uid="uid://ja5vlr6ajq1c" path="res://objects/attacks/big_fart/bigFartSPRITESHEET.png" id="1_yb52s"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nw4bm"]
+radius = 35.0
+height = 82.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nw4bm"]
+atlas = ExtResource("1_yb52s")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66ae4"]
+atlas = ExtResource("1_yb52s")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhplp"]
+atlas = ExtResource("1_yb52s")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_movrd"]
+atlas = ExtResource("1_yb52s")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3xkf"]
+atlas = ExtResource("1_yb52s")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3toy3"]
+atlas = ExtResource("1_yb52s")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htoie"]
+atlas = ExtResource("1_yb52s")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b01tj"]
+atlas = ExtResource("1_yb52s")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67bpi"]
+atlas = ExtResource("1_yb52s")
+region = Rect2(384, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1c6l"]
+atlas = ExtResource("1_yb52s")
+region = Rect2(432, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqtg3"]
+atlas = ExtResource("1_yb52s")
+region = Rect2(480, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggu3g"]
+atlas = ExtResource("1_yb52s")
+region = Rect2(528, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ly5ux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nw4bm")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_66ae4")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_jhplp")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_movrd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3xkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3toy3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htoie")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_b01tj")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_67bpi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1c6l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqtg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggu3g")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 24.0
+}]
+
+[node name="big_fart" type="Node2D" groups=["attack"]]
+script = ExtResource("1_nw4bm")
+
+[node name="explosion_zone" type="Area2D" parent="."]
+position = Vector2(0, -23)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="explosion_zone"]
+shape = SubResource("CapsuleShape2D_nw4bm")
+
+[node name="sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -24)
+sprite_frames = SubResource("SpriteFrames_ly5ux")
+animation = &"explosion"
+frame = 11
+frame_progress = 1.0
+
+[connection signal="body_entered" from="explosion_zone" to="." method="_on_explosion_zone_body_entered"]
+[connection signal="animation_finished" from="sprite" to="." method="_on_sprite_animation_finished"]

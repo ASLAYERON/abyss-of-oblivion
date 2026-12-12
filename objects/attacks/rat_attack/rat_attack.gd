@@ -24,6 +24,6 @@ func _ready() -> void:
 	
 func _on_attack_body_entered(body: Node2D) -> void:
 	if (body.name=="player" or (body.is_in_group("enemy") && !caster.is_in_group("enemy"))) && body != caster:
-		body.damage(10,direction,caster)
+		body.damage(8,direction,caster)
 	elif body.is_in_group("attack"):
 		body.queue_free()

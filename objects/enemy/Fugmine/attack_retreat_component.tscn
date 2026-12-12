@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://di7tsrhrhcq53"]
+
+[sub_resource type="GDScript" id="GDScript_fbnnl"]
+script/source = "extends Node
+func retreat(parent):
+	parent.attack_cast_component.send_attack(parent,parent.player)
+"
+
+[node name="attack_retreat_component" type="Node"]
+script = SubResource("GDScript_fbnnl")

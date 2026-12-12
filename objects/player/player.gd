@@ -25,6 +25,7 @@ extends CharacterBody2D
 @onready var spawn_timer: Timer = $timers/spawn_timer
 @onready var attack_animation_timer: Timer = $timers/attack_animation_timer
 @onready var stamina_charge_timer: Timer = $timers/stamina_charge_timer
+@onready var no_spawn_tp: Timer = $timers/no_spawn_tp # Empeche le joueur d'activer u  portail au spawn dans une room
 # #############################################
 
 	#init des var
@@ -44,7 +45,7 @@ var stamina: int = Global.max_stamina
 var run_factor: int = 1
 var old_direction=0 #permet de voir si l'on passe de marcha a je marche plus
 var hit_direction=0 #permet de savoir dans quel sens faire l'animation de hit
-var knockback = 150
+var knockback = 100
 var active_attack = 1
 #booleen
 var is_running: bool = false
@@ -69,19 +70,21 @@ var can_go_up: bool = false
 
 ## GESTION DE LA VIE
 func damage(hp,direction,caster):
+	var own_direction = bool((old_direction-1)/2)
 	is_attacking = false
+	knockback = 30 * hp
 	if is_iframes or debug_mode or Global.state != "playing":
 		return
-	elif is_blocking:
+	elif is_blocking && own_direction==direction:
 		if is_parrying:
 			parry.play()
 			caster.stun()
 			Global.freeze_mode = "parry"
 			UI.freeze()
 			freeze_timer.start()
-		elif stamina > hp:
+		elif stamina > hp * 3:
 			$sparks.sparks(direction)
-			stamina -= hp
+			stamina -= hp * 3
 			shield_hit.play()
 			Global.freeze_mode = "shield_hit"
 			UI.freeze()
@@ -132,7 +135,7 @@ func handle_stamina():
 		stamina = 0
 	if stamina < Global.max_stamina && !using_stamina:
 		if can_charge_stamina:
-			stamina += 1
+			stamina += 2
 		elif stamina_charge_timer.time_left == 0:
 			stamina_charge_timer.start()
 	elif using_stamina:
@@ -143,16 +146,16 @@ func handle_gravity(delta):
 	if is_on_floor():
 		if !was_on_floor:
 			#anim et gros bruit si grosse chutte
-			if previous_velocity_y>200:
+			if previous_velocity_y>350:
 				if noise_sensor:
-					fall_noise += 5 + previous_velocity_y/7
+					fall_noise += previous_velocity_y / 30
 					is_making_noise= true
 				is_getting_up=true
 				#la grosse chute a un cooldown
 				get_up_timer.start()
 			else: #petit bruit si petite chute
 				if noise_sensor:
-					fall_noise += 10
+					fall_noise +=  previous_velocity_y / 30
 					is_making_noise= true	
 		was_on_floor=true
 	else: #fait tomber le joueur
@@ -164,7 +167,8 @@ func handle_noise():
 		#borne du bruit et desincrementation si silencieux
 		if noise>100: noise=100
 		noise += fall_noise
-		fall_noise = 0
+		if fall_noise > 0 : fall_noise -= 2
+		elif fall_noise < 0: fall_noise = 0
 		if is_making_noise:
 			noise_goal = 30 + abs(velocity.x)/3 + abs(velocity.y)/8
 			if noise < noise_goal:
@@ -195,7 +199,9 @@ func animate_player(direction):
 		elif direction:
 			if old_direction == -direction: is_transitioning = true
 			if is_blocking: actual_action = "BLOCK"
-			elif is_transitioning: actual_action = "TRANSITION"
+			elif is_transitioning:
+				player.flip_h = !player.flip_h
+				actual_action = "TRANSITION"
 			else:
 				if is_wall_climbing: actual_action = "CLIMB"	
 				elif is_running: actual_action = "RUN"
@@ -250,8 +256,8 @@ func walk_and_wall_climb(direction,delta):
 func run():
 	if Input.is_action_pressed("run"):
 		if stamina > 0:
-			run_factor = 3	
-			stamina -= 1
+			run_factor = 2
+			stamina -= 0.7
 			using_stamina = true
 		else:
 			run_factor = 1
@@ -281,27 +287,33 @@ func climb_straight():    #permet au joueur de grimper sur les echelles
 
 ## ACTIONS
 func start_attack():
-	if !is_blocking && !is_attacking && stamina >= 10 && Global.state == "playing":
+	if !is_blocking && !is_attacking && stamina >= 10 && Global.state == "playing" && Global.have_sword:
 		is_attacking = true
 		attack_animation_timer.start()
-		stamina -= 10
+		#stamina -= 20
 		using_stamina = true
 func send_attack():   
+	if Global.state == "playing":
+		$sounds/attack_swoosh.play()
 		var new_attack = attack1.instantiate()
 		new_attack.position.y = position.y - 2
 		new_attack.position.x = position.x + 16 * old_direction
 		new_attack.direction = old_direction >= 0
 		new_attack.caster = self
-		get_parent().add_child(new_attack)	
+		get_parent().add_child(new_attack)
+	else:
+		is_attacking = false		
 func block():
 	if Global.have_shield && Global.state == "playing":
 		if Input.is_action_just_pressed("block") && shield_anti_spam.time_left == 0:
+			using_stamina = true
 			shield_anti_spam.start()
 			is_blocking = true
 			if !is_parrying:
 				parry_timer.start()
 				is_parrying = true
 		elif Input.is_action_pressed("block"):
+			using_stamina = true
 			is_blocking = true
 		else:
 			is_blocking = false
@@ -348,7 +360,7 @@ func _on_get_up_timer_timeout() -> void: #timer grosse chute
 	actual_action="IDLE"
 
 func _on_player_animation_finished() -> void:
-	if Global.state == "dying":
+	if Global.state == "dying" && Global.health_points <= 0:
 		respawn()
 	elif is_transitioning:
 		is_transitioning=false

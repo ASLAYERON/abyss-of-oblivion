@@ -1,3 +1,6 @@
-[gd_scene format=3 uid="uid://b4li3q0ajardq"]
+[gd_scene load_steps=2 format=3 uid="uid://b4li3q0ajardq"]
+
+[ext_resource type="Script" uid="uid://bu52y5ic0dokc" path="res://objects/enemy/always_attack_component.gd" id="1_csxw2"]
 
 [node name="Always_attack_component" type="Node"]
+script = ExtResource("1_csxw2")

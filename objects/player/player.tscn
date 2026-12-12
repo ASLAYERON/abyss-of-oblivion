@@ -1,4 +1,4 @@
-[gd_scene load_steps=117 format=3 uid="uid://3xx6dc27qdqf"]
+[gd_scene load_steps=122 format=3 uid="uid://3xx6dc27qdqf"]
 
 [ext_resource type="Script" uid="uid://cm1xet7ys64tx" path="res://objects/player/player.gd" id="1_b8584"]
 [ext_resource type="Shader" uid="uid://dd68whbbywo8t" path="res://shaders/hue_saturation_value.gdshader" id="1_dt7fs"]
@@ -26,8 +26,12 @@
 [ext_resource type="AudioStream" uid="uid://b0mwsxuf8tora" path="res://assets/sounds/player/ladder_climb.mp3" id="25_ke2ow"]
 [ext_resource type="PackedScene" uid="uid://b5tvirsjvxe0l" path="res://scenes/viewport.tscn" id="25_ujl30"]
 [ext_resource type="PackedScene" uid="uid://b1nle8wtsm32m" path="res://scenes/camera.tscn" id="26_31cv2"]
+[ext_resource type="AudioStream" uid="uid://by4xjqqw20jft" path="res://assets/sounds/player/attack_sound (1).mp3" id="26_oqafc"]
 [ext_resource type="AudioStream" uid="uid://v004os4bbgsh" path="res://assets/sounds/player/shield_hit.mp3" id="26_ujl30"]
 [ext_resource type="PackedScene" uid="uid://clt8qha503vd1" path="res://scenes/fade_transition.tscn" id="27_31cv2"]
+[ext_resource type="AudioStream" uid="uid://d2stifq845ges" path="res://assets/sounds/player/attack_sound (2).mp3" id="27_b75n2"]
+[ext_resource type="AudioStream" uid="uid://dv6hj8fcl8me6" path="res://assets/sounds/player/attack_sound (3).mp3" id="28_h08is"]
+[ext_resource type="AudioStream" uid="uid://obnv0s0510j5" path="res://assets/sounds/player/attack_sound (4).mp3" id="29_rgkrx"]
 [ext_resource type="Script" uid="uid://bh0jndcmmuhcc" path="res://scripts/can_go_up.gd" id="31_gl8cc"]
 [ext_resource type="Texture2D" uid="uid://dshs012g3jxg6" path="res://assets/sprites/sparks.png" id="31_px1tj"]
 [ext_resource type="Shader" uid="uid://ddpgfmod541m4" path="res://shaders/dithering.gdshader" id="31_wnwbv"]
@@ -164,13 +168,13 @@ region = Rect2(96, 64, 16, 16)
 atlas = ExtResource("3_rdoyk")
 region = Rect2(112, 64, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xcxjl"]
-atlas = ExtResource("3_rdoyk")
-region = Rect2(96, 0, 16, 16)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_muvff"]
 atlas = ExtResource("3_rdoyk")
 region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcxjl"]
+atlas = ExtResource("3_rdoyk")
+region = Rect2(96, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8mutf"]
 atlas = ExtResource("3_rdoyk")
@@ -196,21 +200,21 @@ region = Rect2(128, 0, 16, 16)
 atlas = ExtResource("3_rdoyk")
 region = Rect2(144, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bj30b"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tv1p"]
 atlas = ExtResource("3_rdoyk")
-region = Rect2(96, 64, 16, 16)
+region = Rect2(0, 64, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jc3p3"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8jku"]
 atlas = ExtResource("3_rdoyk")
-region = Rect2(112, 64, 16, 16)
+region = Rect2(16, 64, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hax0n"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr0yh"]
 atlas = ExtResource("3_rdoyk")
-region = Rect2(128, 64, 16, 16)
+region = Rect2(32, 64, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_t4otl"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_eru07"]
 atlas = ExtResource("3_rdoyk")
-region = Rect2(144, 64, 16, 16)
+region = Rect2(48, 64, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dt7fs"]
 atlas = ExtResource("3_rdoyk")
@@ -297,7 +301,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"ATTACK",
-"speed": 17.0
+"speed": 25.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -397,9 +401,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_xcxjl")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_muvff")
 }, {
 "duration": 1.0,
@@ -410,7 +411,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"HIT",
-"speed": 10.0
+"speed": 17.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -442,16 +443,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bj30b")
+"texture": SubResource("AtlasTexture_4tv1p")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jc3p3")
+"texture": SubResource("AtlasTexture_p8jku")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hax0n")
+"texture": SubResource("AtlasTexture_xr0yh")
 }, {
 "duration": 1.5,
-"texture": SubResource("AtlasTexture_t4otl")
+"texture": SubResource("AtlasTexture_eru07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xr0yh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8jku")
 }],
 "loop": true,
 "name": &"REST",
@@ -579,10 +586,14 @@ random_pitch = 1.4
 streams_count = 1
 stream_0/stream = ExtResource("25_ke2ow")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wnwbv"]
-shader = ExtResource("31_wnwbv")
-shader_parameter/bits = 4
-shader_parameter/dithering = true
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ur8bd"]
+random_pitch = 1.2
+streams_count = 4
+stream_0/stream = ExtResource("26_oqafc")
+stream_1/stream = ExtResource("27_b75n2")
+stream_2/stream = ExtResource("28_h08is")
+stream_2/weight = 3.0
+stream_3/stream = ExtResource("29_rgkrx")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_487ah"]
 size = Vector2(8, 4)
@@ -731,7 +742,12 @@ animations = [{
 "speed": 20.0
 }]
 
-[node name="player" type="CharacterBody2D"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_px1tj"]
+shader = ExtResource("31_wnwbv")
+shader_parameter/bits = 4
+shader_parameter/dithering = true
+
+[node name="player" type="CharacterBody2D" groups=["player"]]
 light_mask = 2
 visibility_layer = 2
 material = SubResource("ShaderMaterial_wqfne")
@@ -746,7 +762,7 @@ shape = SubResource("RectangleShape2D_px1tj")
 [node name="PLAYER" type="AnimatedSprite2D" parent="."]
 use_parent_material = true
 sprite_frames = SubResource("SpriteFrames_w8vpm")
-animation = &"CLIMB"
+animation = &"TRANSITION"
 
 [node name="timers" type="Node" parent="."]
 
@@ -784,6 +800,10 @@ wait_time = 0.1
 one_shot = true
 autostart = true
 
+[node name="no_spawn_tp" type="Timer" parent="timers"]
+one_shot = true
+autostart = true
+
 [node name="sounds" type="Node" parent="."]
 
 [node name="parry" type="AudioStreamPlayer" parent="sounds"]
@@ -807,6 +827,9 @@ stream = SubResource("AudioStreamRandomizer_31cv2")
 stream = ExtResource("26_ujl30")
 volume_db = -10.0
 
+[node name="attack_swoosh" type="AudioStreamPlayer" parent="sounds"]
+stream = SubResource("AudioStreamRandomizer_ur8bd")
+
 [node name="UI Viewport" parent="." instance=ExtResource("25_ujl30")]
 visible = false
 
@@ -815,16 +838,6 @@ position = Vector2(0, -26)
 
 [node name="fade_transition" parent="." instance=ExtResource("27_31cv2")]
 visible = false
-
-[node name="dither" type="ColorRect" parent="."]
-texture_filter = 1
-texture_repeat = 2
-material = SubResource("ShaderMaterial_wnwbv")
-offset_left = -241.0
-offset_top = -205.0
-offset_right = 249.0
-offset_bottom = 163.0
-color = Color(1, 1, 1, 0.52549)
 
 [node name="can_go_up" type="Area2D" parent="."]
 collision_layer = 8
@@ -844,6 +857,15 @@ animation = &"3"
 frame = 5
 frame_progress = 1.0
 script = ExtResource("32_82b0h")
+
+[node name="shader" type="ColorRect" parent="."]
+z_index = 11
+material = SubResource("ShaderMaterial_px1tj")
+offset_left = -328.0
+offset_top = -211.0
+offset_right = 394.0
+offset_bottom = 258.0
+color = Color(1, 1, 1, 0.0901961)
 
 [connection signal="animation_finished" from="PLAYER" to="." method="_on_player_animation_finished"]
 [connection signal="timeout" from="timers/iframe_timer" to="." method="_on_iframe_timer_timeout"]

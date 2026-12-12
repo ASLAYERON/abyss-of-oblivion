@@ -11,6 +11,7 @@ class_name Enemy
 @onready var i_frames: Timer = $i_frames
 @onready var hit: AudioStreamPlayer2D = $hit
 @onready var critical: AnimatedSprite2D = $critical
+@onready var critical_sound: AudioStreamPlayer2D = $critical_sound
 
 @export var hp = 1
 
@@ -19,11 +20,15 @@ var is_player_here: bool = false
 var attack_available: bool = true
 var is_stunned: bool = false
 var knockback: float = 0
+var can_run: bool = true #way to stop the loop (ex: for doing something ad eternam)
 
 var actual_action = ""
 var attack = null
 var player = null
 var direction = 0
+
+var state = "idle"
+var last_state = "idle"
 #FUNC
 #func damage(hp,direction,caster):
 #	damage_component.damage(hp,direction,caster)
@@ -37,6 +42,7 @@ func damage(dp,hit_direction,caster):
 		caster.visible = false
 		sprite.visible = false
 		critical.play("crit")
+		critical_sound.play() 
 		await critical.animation_finished
 		critical.visible = false
 		caster.visible = true
@@ -53,15 +59,22 @@ func damage(dp,hit_direction,caster):
 			modulate = Color.RED
 			Global.freeze_mode = "enemy_hit"
 			Global.state = "freeze"
+			state = "damaged"
 		else:
 			hp = 0
 			sprite.play("die")
+			state = "dying"
 		i_frames.start()
-func custom_behavior(delta):
+func custom_behavior_start(delta): #fonction a custom pour enfants a cas particuliers
+	pass
+func custom_behavior_end(delta): # same
+	pass
+func custom_check(): # same
 	pass
 func stun():
 	is_stunned = true
 	sprite.play("stunned")
+	state = "stunned"
 #EVENTS
 func _on_detect_player_body_entered(body: Node2D) -> void:
 	if body.name == "player":
@@ -92,26 +105,39 @@ func _ready() -> void:
 	assert(idle_component,"idle_component")
 	
 func _physics_process(delta: float) -> void:
+	#print(state)
 	if Global.state == "playing":
-		if hp > 0 && !is_stunned:
-			custom_behavior(delta)
+		custom_check()
+		if hp > 0 && !is_stunned && can_run:
+			custom_behavior_start(delta)
 			if is_attacking && player:
 				#
 				if range_component.player_in_range(self,player):
 					#
 					if attack_available:
 						attack_cast_component.send_attack(self,attack)
+						state = "cast attack"
 					else:
-						retreat_component.retreat(self,)
+						retreat_component.retreat(self)
+						state = "retreat"
 				else:
 					move_component.move_towards_player(self,player)
+					state = "move"
 			else:
 				if is_player_here:
 					#
 					if attack_choose_component.attack_or_not(self,player):
 						is_attacking = true
+						state = "choose to attack"
 					else:
 						idle_component.idle(self)
+						state = "idle"
 				else:
 					idle_component.idle(self)
+					state = "idle"
+			custom_behavior_end(delta)
 			move_and_slide()
+		elif hp <= 0:
+			sprite.play("die")
+			state = "dying"
+		last_state = state

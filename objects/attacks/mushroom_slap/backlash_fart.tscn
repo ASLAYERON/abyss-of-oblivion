@@ -1,0 +1,91 @@
+[gd_scene load_steps=13 format=3 uid="uid://vhpnec0wlkhn"]
+
+[ext_resource type="Script" uid="uid://bmffhymdmbiky" path="res://objects/attacks/mushroom_slap/backlash_fart.gd" id="1_e7tyk"]
+[ext_resource type="Texture2D" uid="uid://dy1c6iy2p4wnr" path="res://objects/attacks/mushroom_slap/backlash_fart.png" id="1_qehsp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e7tyk"]
+radius = 11.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p853f"]
+atlas = ExtResource("1_qehsp")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3dgy"]
+atlas = ExtResource("1_qehsp")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uouno"]
+atlas = ExtResource("1_qehsp")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kecns"]
+atlas = ExtResource("1_qehsp")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fimli"]
+atlas = ExtResource("1_qehsp")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_st1hf"]
+atlas = ExtResource("1_qehsp")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwuyf"]
+atlas = ExtResource("1_qehsp")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rptcj"]
+atlas = ExtResource("1_qehsp")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bme1m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p853f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3dgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uouno")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kecns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fimli")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_st1hf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwuyf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rptcj")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"fart",
+"speed": 20.0
+}]
+
+[node name="Backlash_fart" type="Node2D" groups=["attack"]]
+script = ExtResource("1_e7tyk")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_e7tyk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_bme1m")
+animation = &"fart"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

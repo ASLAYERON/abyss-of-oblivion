@@ -1,18 +1,29 @@
-[gd_scene load_steps=22 format=3 uid="uid://cbhr1psi0hd28"]
+[gd_scene load_steps=31 format=3 uid="uid://cbhr1psi0hd28"]
 
 [ext_resource type="Script" uid="uid://bs3fof36mcr7o" path="res://scripts/ui.gd" id="1_ua6yw"]
 [ext_resource type="FontFile" uid="uid://banv5vqltqwu7" path="res://assets/fonts/medieval-pixel.otf" id="2_75u2n"]
+[ext_resource type="Texture2D" uid="uid://cqg1wtabpueny" path="res://assets/sprites/UI/restUI_quit.png" id="2_s2m3y"]
 [ext_resource type="Texture2D" uid="uid://bxmjx265oa2s" path="res://Abyss of oblivion assets workshop/2026_01_25_0ja_Kleki(1).png" id="3_aputy"]
-[ext_resource type="Texture2D" uid="uid://cuay1uort4ae4" path="res://assets/sprites/health_stamina_bar.png" id="3_w7enk"]
-[ext_resource type="Texture2D" uid="uid://curncghbuethc" path="res://assets/sprites/health_bar.png" id="4_aputy"]
-[ext_resource type="Texture2D" uid="uid://civbi2vjcu38n" path="res://assets/sprites/stamina_bar.png" id="5_7paak"]
-[ext_resource type="Texture2D" uid="uid://b622qughmm5ig" path="res://Abyss of oblivion assets workshop/KOIN.png" id="5_75u2n"]
+[ext_resource type="Texture2D" uid="uid://b1hdc8jsbt54u" path="res://assets/sprites/UI/restUI_quit_focus.png" id="3_s2vcx"]
+[ext_resource type="Texture2D" uid="uid://dtp82r30s7v3s" path="res://assets/sprites/UI/GUI skull.png" id="4_ilk7v"]
+[ext_resource type="Texture2D" uid="uid://cyt26as7hjgs" path="res://assets/sprites/UI/restUI_inventory.png" id="4_s2vcx"]
+[ext_resource type="Texture2D" uid="uid://djgbl0rnget34" path="res://assets/sprites/UI/restUI_inventory_focus.png" id="5_38m54"]
+[ext_resource type="Texture2D" uid="uid://dfp3xeqggd0nc" path="res://assets/sprites/UI/healthstamina bar.png" id="5_flkkw"]
 [ext_resource type="Texture2D" uid="uid://brbrw8em6536q" path="res://Abyss of oblivion assets workshop/2025_12_18_0q9_Kleki.png" id="6_3wlde"]
-[ext_resource type="Texture2D" uid="uid://nvo5h5vbl1vk" path="res://Abyss of oblivion assets workshop/noise (1).png" id="7_ukj8e"]
-[ext_resource type="Texture2D" uid="uid://cuvfye6r6y0o3" path="res://Abyss of oblivion assets workshop/noise (2).png" id="8_w7enk"]
+[ext_resource type="Texture2D" uid="uid://bmyi3grr25vt6" path="res://assets/sprites/UI/restUI_progress.png" id="6_h3f0y"]
+[ext_resource type="Texture2D" uid="uid://cyq3agxddltea" path="res://assets/sprites/UI/health bar content.png" id="6_mhjpf"]
+[ext_resource type="Texture2D" uid="uid://bygpcxqynonhp" path="res://assets/sprites/UI/restUI_progress_focus.png" id="7_h3f0y"]
+[ext_resource type="Texture2D" uid="uid://b34nqkpip868d" path="res://assets/sprites/UI/stamina bar content.png" id="7_s2m3y"]
+[ext_resource type="Texture2D" uid="uid://b2uy2qnb1gji1" path="res://assets/sprites/UI/GUI coin.png" id="8_4dthu"]
+[ext_resource type="FontFile" uid="uid://80mvkohr42j8" path="res://assets/fonts/PrintChar21.ttf" id="9_flkkw"]
+[ext_resource type="Texture2D" uid="uid://wafgr06qsoha" path="res://assets/sprites/UI/sound bar.png" id="9_hu0pd"]
+[ext_resource type="Texture2D" uid="uid://cj57w6c3fd65e" path="res://assets/sprites/UI/sound content.png" id="10_ilk7v"]
 [ext_resource type="Texture2D" uid="uid://ck6c2pxc4tpo1" path="res://assets/sprites/UI/shield_hit.png" id="11_aputy"]
 [ext_resource type="Texture2D" uid="uid://8pa20b2j7mt2" path="res://Abyss of oblivion assets workshop/shield_hit.png" id="12_5sqrc"]
 [ext_resource type="Texture2D" uid="uid://cbdg5pcucau00" path="res://assets/sprites/hit_animation.png" id="13_5sqrc"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_hu0pd"]
+allow_unpress = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_75u2n"]
 noise_type = 0
@@ -119,54 +130,54 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 8
 
-[node name="quit_button" type="Button" parent="rest menu/HBoxContainer"]
+[node name="quit_button" type="TextureButton" parent="rest menu/HBoxContainer"]
 z_index = 3
 layout_mode = 2
 size_flags_horizontal = 2
-theme_override_constants/outline_size = 12
-theme_override_fonts/font = ExtResource("2_75u2n")
-theme_override_font_sizes/font_size = 16
-text = "QUITTER"
-flat = true
+focus_neighbor_top = NodePath("../progress_button")
+focus_neighbor_bottom = NodePath("../inventoy_button")
+focus_next = NodePath("../inventoy_button")
+focus_previous = NodePath("../progress_button")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_hu0pd")
+texture_normal = ExtResource("2_s2m3y")
+texture_pressed = ExtResource("3_s2vcx")
+texture_hover = ExtResource("2_s2m3y")
+texture_focused = ExtResource("3_s2vcx")
 
-[node name="a_venir_button" type="Button" parent="rest menu/HBoxContainer"]
+[node name="inventoy_button" type="TextureButton" parent="rest menu/HBoxContainer"]
 z_index = 3
 layout_mode = 2
 size_flags_horizontal = 2
-theme_override_constants/outline_size = 12
-theme_override_fonts/font = ExtResource("2_75u2n")
-theme_override_font_sizes/font_size = 16
-text = "A VENIR
-"
-flat = true
+focus_neighbor_top = NodePath("../quit_button")
+focus_neighbor_bottom = NodePath("../progress_button")
+focus_next = NodePath("../progress_button")
+focus_previous = NodePath("../quit_button")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_hu0pd")
+texture_normal = ExtResource("4_s2vcx")
+texture_pressed = ExtResource("5_38m54")
+texture_hover = ExtResource("4_s2vcx")
+texture_focused = ExtResource("5_38m54")
 
-[node name="a_venir_button2" type="Button" parent="rest menu/HBoxContainer"]
-visible = false
+[node name="progress_button" type="TextureButton" parent="rest menu/HBoxContainer"]
 z_index = 3
 layout_mode = 2
 size_flags_horizontal = 2
-theme_override_constants/outline_size = 12
-theme_override_fonts/font = ExtResource("2_75u2n")
-theme_override_font_sizes/font_size = 16
-text = "A VENIR
-"
-flat = true
-
-[node name="a_venir_button3" type="Button" parent="rest menu/HBoxContainer"]
-visible = false
-z_index = 3
-layout_mode = 2
-size_flags_horizontal = 2
-theme_override_constants/outline_size = 12
-theme_override_fonts/font = ExtResource("2_75u2n")
-theme_override_font_sizes/font_size = 16
-text = "A VENIR
-"
-flat = true
+focus_neighbor_top = NodePath("../inventoy_button")
+focus_neighbor_bottom = NodePath("../quit_button")
+focus_next = NodePath("../quit_button")
+focus_previous = NodePath("../inventoy_button")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_hu0pd")
+texture_normal = ExtResource("6_h3f0y")
+texture_pressed = ExtResource("7_h3f0y")
+texture_hover = ExtResource("6_h3f0y")
+texture_focused = ExtResource("7_h3f0y")
 
 [node name="rest_vignette" type="Sprite2D" parent="rest menu"]
-visible = false
-position = Vector2(-82, 3)
+position = Vector2(-78, 5)
+scale = Vector2(1.04167, 1.03704)
 texture = ExtResource("3_aputy")
 
 [node name="instruction" type="Label" parent="."]
@@ -183,45 +194,58 @@ text = "ERROR"
 horizontal_alignment = 1
 
 [node name="upper_bar" type="HBoxContainer" parent="."]
+z_index = 11
 layout_mode = 0
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 191.0
-offset_bottom = 22.0
-theme_override_constants/separation = 5
+offset_right = 199.0
+offset_bottom = 25.0
+theme_override_constants/separation = 1
+
+[node name="skull" type="TextureRect" parent="upper_bar"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("4_ilk7v")
+stretch_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="upper_bar"]
 layout_mode = 2
+theme_override_constants/separation = 1
 
 [node name="health_bar" type="TextureProgressBar" parent="upper_bar/VBoxContainer"]
 z_index = 4
 layout_mode = 2
 value = 50.0
-texture_under = ExtResource("3_w7enk")
-texture_progress = ExtResource("4_aputy")
+stretch_margin_left = 1
+stretch_margin_top = 2
+stretch_margin_right = 1
+stretch_margin_bottom = 4
+texture_under = ExtResource("5_flkkw")
+texture_progress = ExtResource("6_mhjpf")
 
 [node name="stamina_bar" type="TextureProgressBar" parent="upper_bar/VBoxContainer"]
 z_index = 4
 layout_mode = 2
 value = 100.0
-texture_under = ExtResource("3_w7enk")
-texture_progress = ExtResource("5_7paak")
+texture_under = ExtResource("5_flkkw")
+texture_progress = ExtResource("7_s2m3y")
 
-[node name="TextureRect" type="TextureRect" parent="upper_bar"]
+[node name="HBoxContainer" type="HBoxContainer" parent="upper_bar/VBoxContainer"]
+layout_mode = 2
+
+[node name="coin" type="TextureRect" parent="upper_bar/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-texture = ExtResource("5_75u2n")
+texture = ExtResource("8_4dthu")
 stretch_mode = 2
 
-[node name="coin_counter" type="Label" parent="upper_bar"]
+[node name="coin_counter" type="Label" parent="upper_bar/VBoxContainer/HBoxContainer"]
 z_index = 3
 layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("2_75u2n")
-theme_override_font_sizes/font_size = 16
-text = "ERR"
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("9_flkkw")
+theme_override_font_sizes/font_size = 8
+text = "XXX"
 horizontal_alignment = 1
 
 [node name="noise_bar" type="TextureProgressBar" parent="upper_bar"]
@@ -230,8 +254,8 @@ layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 0
 value = 50.0
-texture_under = ExtResource("7_ukj8e")
-texture_progress = ExtResource("8_w7enk")
+texture_under = ExtResource("9_hu0pd")
+texture_progress = ExtResource("10_ilk7v")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 modulate = Color(0.5, 0.5, 0.5, 1)
@@ -252,7 +276,6 @@ texture = ExtResource("6_3wlde")
 
 [node name="parry_vignette" type="Sprite2D" parent="."]
 visible = false
-modulate = Color(1, 0.963345, 0.471284, 0.756863)
 position = Vector2(100.8, 56.7)
 scale = Vector2(1.05002, 1.04979)
 texture = ExtResource("11_aputy")
@@ -277,6 +300,5 @@ frame = 10
 frame_progress = 1.0
 
 [connection signal="pressed" from="rest menu/HBoxContainer/quit_button" to="." method="_on_quit_button_pressed"]
-[connection signal="pressed" from="rest menu/HBoxContainer/a_venir_button" to="." method="_on_load_button_pressed"]
-[connection signal="pressed" from="rest menu/HBoxContainer/a_venir_button2" to="." method="_on_load_button_pressed"]
-[connection signal="pressed" from="rest menu/HBoxContainer/a_venir_button3" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="rest menu/HBoxContainer/inventoy_button" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="rest menu/HBoxContainer/progress_button" to="." method="_on_quit_button_pressed"]

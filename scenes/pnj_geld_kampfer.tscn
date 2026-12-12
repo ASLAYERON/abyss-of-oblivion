@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dbl82lt4ad64p"]
+[gd_scene load_steps=22 format=3 uid="uid://dbl82lt4ad64p"]
 
 [ext_resource type="Script" uid="uid://c1yt5ajj5e67o" path="res://scripts/pnj_geld_kampfer.gd" id="1_oaf5n"]
 [ext_resource type="Texture2D" uid="uid://b7ip7m6dbfgwk" path="res://assets/sprites/Geld_Kampfer_spritesheet.png" id="2_37s48"]
@@ -50,6 +50,22 @@ region = Rect2(0, 0, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_wtqlp"]
 atlas = ExtResource("2_37s48")
 region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5ifd"]
+atlas = ExtResource("2_37s48")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clxku"]
+atlas = ExtResource("2_37s48")
+region = Rect2(0, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3w11d"]
+atlas = ExtResource("2_37s48")
+region = Rect2(32, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2kd8"]
+atlas = ExtResource("2_37s48")
+region = Rect2(64, 16, 32, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wtqlp"]
 animations = [{
@@ -108,6 +124,26 @@ animations = [{
 "loop": true,
 "name": &"TALKING",
 "speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5ifd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clxku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3w11d")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_u2kd8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3w11d")
+}],
+"loop": false,
+"name": &"test",
+"speed": 8.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bvpwt"]
@@ -125,8 +161,9 @@ shape = SubResource("CircleShape2D_ltwvs")
 [node name="Geld Kampfer animation" type="AnimatedSprite2D" parent="."]
 z_index = -1
 sprite_frames = SubResource("SpriteFrames_wtqlp")
-animation = &"ATTACK_2"
-frame_progress = 0.3038
+animation = &"test"
+frame = 4
+frame_progress = 1.0
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
 light_mask = 2

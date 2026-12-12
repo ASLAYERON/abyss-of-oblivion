@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dkfh740e4q8ie"]
+
+[ext_resource type="Script" uid="uid://chyqeqdqa8cf6" path="res://objects/portal/room_portals/right_down_portal.gd" id="1_08j7u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dj2yn"]
+size = Vector2(17, 32)
+
+[node name="right_down_portal" type="Area2D"]
+script = ExtResource("1_08j7u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(151.5, 112)
+shape = SubResource("RectangleShape2D_dj2yn")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

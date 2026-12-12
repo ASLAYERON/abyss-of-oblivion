@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dk6d12gw6pejk"]
+
+[ext_resource type="Script" uid="uid://dg1g412tmnb2r" path="res://objects/enemy/mushroom_door/only_animate_idle_component.gd" id="1_o8jvi"]
+
+[node name="OnlyAnimateIdle_component" type="Node"]
+script = ExtResource("1_o8jvi")

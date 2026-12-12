@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmj5x737y3y0r"]
+
+[ext_resource type="Script" uid="uid://dkgwdmki2mbwy" path="res://objects/enemy/Fugmine/no_end_attack_range_component.gd" id="1_o0dsm"]
+
+[node name="no_end_attack_range_component" type="Node"]
+script = ExtResource("1_o0dsm")

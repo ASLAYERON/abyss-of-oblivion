@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqmwebyl11y0n"]
+
+[ext_resource type="PackedScene" uid="uid://dhsn6ti6xckfp" path="res://objects/portal/portal.tscn" id="1_yofmr"]
+
+[node name="Caves--sewer" type="Node2D"]
+
+[node name="portal to sewer1" parent="." instance=ExtResource("1_yofmr")]
+scene_a = "res://levels/sewer_part_1.tscn"
+scene_b = "res://levels/sewer_part_2.tscn"
+tp_a = Vector2(155, 88)
+tp_b = Vector2(28, 24)
