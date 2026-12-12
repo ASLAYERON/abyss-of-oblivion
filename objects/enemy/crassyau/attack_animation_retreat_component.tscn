@@ -1,6 +1,3 @@
-[gd_scene load_steps=2 format=3 uid="uid://dw5uktd87sbjd"]
-
-[ext_resource type="Script" uid="uid://b0ouxsfegg6ow" path="res://objects/enemy/crassyau/attack_animation_retreat_component.gd" id="1_030p1"]
+[gd_scene format=3 uid="uid://dw5uktd87sbjd"]
 
 [node name="AttackAnimation-Retreat_component" type="Node"]
-script = ExtResource("1_030p1")

@@ -16,8 +16,7 @@ func custom_behavior_start(delta):
 func damage(dp,hit_direction,caster):
 	if !is_attacking:
 		is_attacking = true
-		if caster.name == "player":
-			caster.noise += 60
+		caster.noise += 60
 	if Global.state != "playing":
 		return
 	if is_stunned:
@@ -50,7 +49,7 @@ func damage(dp,hit_direction,caster):
 		i_frames.start()
 
 func _ready() -> void:
-	hp = 20
+	hp = 40
 	attack = preload("res://objects/attacks/rat_attack/rat_attack.tscn") 
 	range_component = $"components/Simple-range_component"
 	attack_cast_component = $"components/Simple-cast_component"

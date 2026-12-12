@@ -22,7 +22,6 @@ var dev_mode = true
 var checkpoints = {
 	"Foret des morts": [Vector2(-135.0, 232.0),"res://levels/arrival.tscn"],
 	"Cavernes":[Vector2(51.0, 8.0),"res://levels/zones/CAVES/cave_1_2.tscn"],
-	"Antre fongique":[Vector2(10.0,24.0),"res://levels/zones/CAVES/cave_5_3.tscn"],
 	"Rives des ruines": [Vector2(-321.0,599.0),"res://levels/sewer_part2.tscn"],
 	#VIEUX CHECKPOINTS POUR ANCIENNES CAVEs (le nv unique n'est plus utilisé, remplacé par des salles Zones->cave)
 	#"Antre des rats": [Vector2(1161.0, 184.0),"res://levels/caves.tscn"],

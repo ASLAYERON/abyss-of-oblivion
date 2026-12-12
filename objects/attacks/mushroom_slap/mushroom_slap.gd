@@ -14,8 +14,7 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 func _ready() -> void:
 	if direction:
 		turn=true
-		offset=Vector2(15,0)
-		animated_sprite_2d.position.x = 5
+		offset=Vector2(13,0)
 	else:
 		turn=false
 		offset=Vector2(-13,0)		
@@ -25,7 +24,7 @@ func _ready() -> void:
 	
 func _on_attack_body_entered(body: Node2D) -> void:
 	if body.name=="player" && body.name != caster.name:
-		body.damage(13,direction,caster)
+		body.damage(17,direction,caster)
 		if body.is_blocking && !caster.is_stunned:
 			var newfart = fart.instantiate()
 			newfart.caster = caster
