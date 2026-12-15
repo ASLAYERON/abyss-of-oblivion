@@ -71,7 +71,6 @@ var can_go_up: bool = false
 ## GESTION DE LA VIE
 func damage(hp,direction,caster):
 	var own_direction = bool((old_direction-1)/2)
-	print(own_direction,direction)
 	is_attacking = false
 	knockback = 30 * hp
 	if is_iframes or debug_mode or Global.state != "playing":
@@ -83,9 +82,9 @@ func damage(hp,direction,caster):
 			Global.freeze_mode = "parry"
 			UI.freeze()
 			freeze_timer.start()
-		elif stamina > hp * 2:
+		elif stamina > hp * 3:
 			$sparks.sparks(direction)
-			stamina -= hp * 2
+			stamina -= hp * 3
 			shield_hit.play()
 			Global.freeze_mode = "shield_hit"
 			UI.freeze()
@@ -258,7 +257,7 @@ func run():
 	if Input.is_action_pressed("run"):
 		if stamina > 0:
 			run_factor = 2
-			stamina -= 1
+			stamina -= 0.7
 			using_stamina = true
 		else:
 			run_factor = 1

@@ -32,7 +32,7 @@
 [ext_resource type="AudioStream" uid="uid://d2stifq845ges" path="res://assets/sounds/player/attack_sound (2).mp3" id="27_b75n2"]
 [ext_resource type="AudioStream" uid="uid://dv6hj8fcl8me6" path="res://assets/sounds/player/attack_sound (3).mp3" id="28_h08is"]
 [ext_resource type="AudioStream" uid="uid://obnv0s0510j5" path="res://assets/sounds/player/attack_sound (4).mp3" id="29_rgkrx"]
-[ext_resource type="Script" path="res://scripts/can_go_up.gd" id="31_gl8cc"]
+[ext_resource type="Script" uid="uid://bh0jndcmmuhcc" path="res://scripts/can_go_up.gd" id="31_gl8cc"]
 [ext_resource type="Texture2D" uid="uid://dshs012g3jxg6" path="res://assets/sprites/sparks.png" id="31_px1tj"]
 [ext_resource type="Shader" uid="uid://ddpgfmod541m4" path="res://shaders/dithering.gdshader" id="31_wnwbv"]
 [ext_resource type="Script" uid="uid://dyfqr1jgcsvxf" path="res://objects/player/sparks.gd" id="32_82b0h"]
@@ -762,9 +762,7 @@ shape = SubResource("RectangleShape2D_px1tj")
 [node name="PLAYER" type="AnimatedSprite2D" parent="."]
 use_parent_material = true
 sprite_frames = SubResource("SpriteFrames_w8vpm")
-animation = &"ATTACK"
-frame = 7
-frame_progress = 1.0
+animation = &"TRANSITION"
 
 [node name="timers" type="Node" parent="."]
 

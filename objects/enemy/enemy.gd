@@ -108,7 +108,7 @@ func _physics_process(delta: float) -> void:
 	#print(state)
 	if Global.state == "playing":
 		custom_check()
-		if hp > 0 && !is_stunned:
+		if hp > 0 && !is_stunned && can_run:
 			custom_behavior_start(delta)
 			if is_attacking && player:
 				#
@@ -118,7 +118,7 @@ func _physics_process(delta: float) -> void:
 						attack_cast_component.send_attack(self,attack)
 						state = "cast attack"
 					else:
-						retreat_component.retreat(self,)
+						retreat_component.retreat(self)
 						state = "retreat"
 				else:
 					move_component.move_towards_player(self,player)

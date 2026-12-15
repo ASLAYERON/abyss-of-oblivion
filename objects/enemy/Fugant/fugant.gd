@@ -21,3 +21,10 @@ func _ready() -> void:
 	move_component  = $components/roll_move_component
 	attack_choose_component = $components/Always_attack_component
 	idle_component = $components/OnlyAnimateIdle_component
+
+
+func _on_dont_go_near_body_entered(body: Node2D) -> void:
+	if body.name == "player" && state !="moving":
+		print("yey")
+		body.velocity.x += -200*body.old_direction
+		

@@ -108,6 +108,7 @@ mouse_filter = 2
 script = ExtResource("1_ua6yw")
 
 [node name="rest menu" type="Control" parent="."]
+visible = false
 anchors_preset = 0
 offset_left = 178.0
 offset_top = 51.0
@@ -214,6 +215,10 @@ theme_override_constants/separation = 1
 z_index = 4
 layout_mode = 2
 value = 50.0
+stretch_margin_left = 1
+stretch_margin_top = 2
+stretch_margin_right = 1
+stretch_margin_bottom = 4
 texture_under = ExtResource("5_flkkw")
 texture_progress = ExtResource("6_mhjpf")
 

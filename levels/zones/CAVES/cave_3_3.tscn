@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=4 uid="uid://btk0k00itw4ce"]
+[gd_scene load_steps=7 format=4 uid="uid://btk0k00itw4ce"]
 
 [ext_resource type="PackedScene" uid="uid://bsl6vfa3bugbk" path="res://levels/zones/CAVES/cave_room.tscn" id="1_oc8xc"]
 [ext_resource type="PackedScene" uid="uid://du1g0pacg67r6" path="res://objects/portal/room_portals/up_right_portal.tscn" id="2_etut3"]
 [ext_resource type="Texture2D" uid="uid://lffayxgtbxq" path="res://assets/sprites/LIGHT.png" id="4_etut3"]
 [ext_resource type="PackedScene" uid="uid://cfnlwvs0pqp0h" path="res://objects/portal/room_portals/big_right_to_far_left_portal.tscn" id="4_o51wa"]
 [ext_resource type="PackedScene" uid="uid://b2cbsxx7msgqr" path="res://objects/enemy/Fugant/fugant.tscn" id="5_o51wa"]
+[ext_resource type="PackedScene" uid="uid://be6422aog6ekp" path="res://objects/enemy/Fugmine/fugmine.tscn" id="6_0oh8k"]
 
 [node name="CAVE ROOM" instance=ExtResource("1_oc8xc")]
 
@@ -46,3 +47,6 @@ next_room = "res://levels/zones/CAVES/cave_4_3.tscn"
 
 [node name="Fugant" parent="." index="10" instance=ExtResource("5_o51wa")]
 position = Vector2(-62, 14)
+
+[node name="Fugmine" parent="." index="11" instance=ExtResource("6_0oh8k")]
+position = Vector2(-9, -90)
